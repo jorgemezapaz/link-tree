@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Jorge Meza — apps y proyectos que voy publicando."
+    />
+    <meta name="theme-color" content="#070d18" />
+    <meta property="og:title" content="Jorge Meza — Links" />
+    <meta
+      property="og:description"
+      content="Apps y proyectos que voy publicando."
+    />
+    <meta property="og:type" content="website" />
+    <title>Jorge Meza — Links</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="brand">
+        <img
+          id="avatar"
+          class="brand__avatar"
+          src="https://avatars.githubusercontent.com/u/28412762?v=4"
+          alt=""
+          width="88"
+          height="88"
+        />
+        <h1 id="name" class="brand__name">Jorge Meza</h1>
+        <p id="tagline" class="brand__tag">Apps y proyectos que voy publicando</p>
+      </header>
+
+      <nav id="links" class="links" aria-label="Apps"></nav>
+    </main>
+
+    <script type="module">
+      import { profile, links } from "./links.js";
+
+      const avatar = document.getElementById("avatar");
+      const nameEl = document.getElementById("name");
+      const taglineEl = document.getElementById("tagline");
+      const nav = document.getElementById("links");
+
+      avatar.src = profile.avatar;
+      avatar.alt = profile.name;
+      nameEl.textContent = profile.name;
+      taglineEl.textContent = profile.tagline;
+      document.title = `${profile.name} — Links`;
+
+      links.forEach((link, i) => {
+        const a = document.createElement("a");
+        a.className = "link";
+        a.href = link.href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.style.setProperty("--i", String(i));
+
+        const title = document.createElement("span");
+        title.className = "link__title";
+        title.textContent = link.title;
+
+        const desc = document.createElement("span");
+        desc.className = "link__desc";
+        desc.textContent = link.description;
+
+        a.append(title, desc);
+        nav.appendChild(a);
+      });
+    </script>
+  </body>
+</html>
